@@ -1,0 +1,56 @@
+#include <iostream>
+#include <fstream>
+using namespace std;
+
+// Writes array to file in binary mode
+void arrayToFile(const string& filename, int* array, int size)
+{
+    ofstream outFile(filename, ios::binary);
+
+    if (!outFile)
+    {
+        cout << "Error opening file for writing.\n";
+        return;
+    }
+
+    outFile.write(reinterpret_cast<char*>(array), size * sizeof(int));
+    outFile.close();
+}
+
+// Reads array from file in binary mode
+void fileToArray(const string& filename, int* array, int size)
+{
+    ifstream inFile(filename, ios::binary);
+
+    if (!inFile)
+    {
+        cout << "Error opening file for reading.\n";
+        return;
+    }
+
+    inFile.read(reinterpret_cast<char*>(array), size * sizeof(int));
+    inFile.close();
+}
+
+int main()
+{
+    const int SIZE = 6;
+    int originalArray[SIZE] = {5, 15, 25, 35, 45, 55};
+    int newArray[SIZE];
+
+    string filename = "secureData.bin";
+
+    arrayToFile(filename, originalArray, SIZE);
+    fileToArray(filename, newArray, SIZE);
+
+    cout << "Data read from binary file:\n";
+
+    for (int i = 0; i < SIZE; i++)
+    {
+        cout << newArray[i] << " ";
+    }
+
+    cout << endl;
+
+    return 0;
+}
